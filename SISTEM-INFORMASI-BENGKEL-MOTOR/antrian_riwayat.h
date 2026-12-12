@@ -1,11 +1,6 @@
-// ==========================================================
-// ANGGOTA 2 - Antrian (Queue), Riwayat (Stack), proses servis
-// Fungsi: enqueue, dequeue, hapusDariAntrian, push, lihatAntrian, panggil, selesaikan, riwayat
-// ==========================================================
 #pragma once
 #include "model.h"
 
-// ===== Operasi QUEUE (FIFO) =====
 void enqueue(Servis* s) {
     Node* baru = new Node{s, NULL};
     if (depan == NULL) depan = belakang = baru;
@@ -22,7 +17,6 @@ Servis* dequeue() {
     return s;
 }
 
-// Mengeluarkan data tertentu dari antrian (saat dibatalkan)
 void hapusDariAntrian(Servis* s) {
     Node* p = depan;
     Node* sebelum = NULL;
@@ -34,12 +28,10 @@ void hapusDariAntrian(Servis* s) {
     delete p;
 }
 
-// ===== Operasi STACK (LIFO) =====
 void push(Servis* s) {
     top = new Node{s, top};
 }
 
-// 6. Lihat antrian dari depan ke belakang
 void lihatAntrian() {
     if (depan == NULL) cout << "Antrian kosong.\n";
     int no = 1;
@@ -49,7 +41,6 @@ void lihatAntrian() {
     }
 }
 
-// 7. Panggil antrian terdepan
 void panggil() {
     Servis* s = dequeue();
     if (s == NULL) { cout << "Antrian kosong.\n"; return; }
@@ -57,7 +48,6 @@ void panggil() {
     tampil(s);
 }
 
-// 8. Selesaikan servis lalu catat ke riwayat
 void selesaikan() {
     Servis* s = cariAktif(besar(inputWajib("Plat yang selesai: ")));
     if (s == NULL || s->status != "Dikerjakan") {
@@ -69,7 +59,6 @@ void selesaikan() {
     cout << "Selesai. Total biaya: Rp" << HARGA[s->jenis] << endl;
 }
 
-// 9. Riwayat: yang terbaru tampil paling atas
 void riwayat() {
     if (top == NULL) cout << "Riwayat kosong.\n";
     for (Node* p = top; p != NULL; p = p->next) tampil(p->data);
