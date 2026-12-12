@@ -1,11 +1,6 @@
-// ==========================================================
-// ANGGOTA 1 - Data servis (Single Linked List) dan CRUD
-// Fungsi: cariAktif, tampil, daftar, lihatSemua, cari, ubah, batalkan
-// ==========================================================
 #pragma once
 #include "model.h"
 
-// Mencari data yang belum selesai berdasarkan plat
 Servis* cariAktif(const string& plat) {
     for (Servis* p = head; p != NULL; p = p->next)
         if (p->plat == plat && p->status != "Selesai") return p;
@@ -18,7 +13,6 @@ void tampil(Servis* p) {
          << " | Keluhan: " << (p->keluhan.empty() ? "-" : p->keluhan) << endl;
 }
 
-// 1. CREATE: daftar servis baru
 void daftar() {
     string plat = besar(inputWajib("Plat nomor    : "));
     if (cariAktif(plat) != NULL) {
@@ -34,7 +28,6 @@ void daftar() {
     s->status = "Menunggu";
     s->next = NULL;
 
-    // sisipkan di akhir linked list
     if (head == NULL) head = s;
     else {
         Servis* p = head;
@@ -45,13 +38,11 @@ void daftar() {
     cout << "Berhasil didaftarkan dan masuk antrian.\n";
 }
 
-// 2. READ: tampilkan semua data
 void lihatSemua() {
     if (head == NULL) cout << "Data kosong.\n";
     for (Servis* p = head; p != NULL; p = p->next) tampil(p);
 }
 
-// 3. SEARCH: cari berdasarkan plat, nama, atau jenis servis
 void cari() {
     int cara = inputAngka("Cari berdasarkan 1.Plat 2.Nama 3.Jenis servis: ", 1, 3);
     string kunci;
@@ -69,7 +60,6 @@ void cari() {
     if (ketemu == 0) cout << "Data tidak ditemukan.\n";
 }
 
-// 4. UPDATE: ubah data yang belum selesai
 void ubah() {
     Servis* s = cariAktif(besar(inputWajib("Plat yang diubah: ")));
     if (s == NULL) { cout << "Data aktif tidak ditemukan.\n"; return; }
@@ -81,7 +71,6 @@ void ubah() {
     cout << "Data berhasil diubah.\n";
 }
 
-// 5. DELETE: batalkan servis yang masih menunggu
 void batalkan() {
     string plat = besar(inputWajib("Plat yang dibatalkan: "));
     Servis* p = head;
@@ -91,9 +80,9 @@ void batalkan() {
         p = p->next;
     }
     if (p == NULL) { cout << "Tidak ada data Menunggu dengan plat itu.\n"; return; }
-    hapusDariAntrian(p);  // hapus dari queue dulu
+    hapusDariAntrian(p);  
     if (sebelum == NULL) head = p->next;
     else sebelum->next = p->next;
-    delete p;             // lalu hapus dari linked list
+    delete p;           
     cout << "Servis dibatalkan.\n";
 }
