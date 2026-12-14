@@ -1,15 +1,10 @@
-// ==========================================================
-// ANGGOTA 3 - Fungsi input, Array jenis servis, Statistik
-// Fungsi: input, inputWajib, besar, inputAngka, pilihServis, statistik
-// ==========================================================
 #pragma once
 #include "model.h"
 
-// ===== Fungsi bantu input =====
 string input(const string& label) {
     string s;
     cout << label;
-    if (!getline(cin, s)) exit(0);  // berhenti jika input habis
+    if (!getline(cin, s)) exit(0); 
     return s;
 }
 
@@ -19,13 +14,11 @@ string inputWajib(const string& label) {
     return s;
 }
 
-// Ubah ke huruf besar agar pencarian tidak membedakan huruf besar/kecil
 string besar(string s) {
     for (size_t i = 0; i < s.size(); i++) s[i] = toupper((unsigned char)s[i]);
     return s;
 }
 
-// Meminta angka dalam rentang tertentu
 int inputAngka(const string& label, int min, int max) {
     while (true) {
         string s = input(label);
@@ -43,7 +36,6 @@ int pilihServis() {
     return inputAngka("Jenis servis: ", 1, JML) - 1;
 }
 
-// 10. STATISTIK: counting, total, average, min, max
 void statistik() {
     int total = 0, selesai = 0, pendapatan = 0, min = 0, max = 0;
     int perJenis[JML] = {0};
