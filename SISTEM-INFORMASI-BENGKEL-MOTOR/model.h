@@ -11,21 +11,19 @@ const int HARGA[JML] = {50000, 60000, 85000, 40000, 150000};
 
 struct Servis {
     string plat, nama, motor, keluhan, status;
-    int jenis;      // indeks array NAMA_SERVIS
-    Servis* next;   // pointer ke data berikutnya
+    int jenis;   
+    Servis* next;  
 };
 Servis* head = NULL;
 
-// ===== Node untuk QUEUE dan STACK (menyimpan pointer ke data) =====
 struct Node {
     Servis* data;
     Node* next;
 };
-Node* depan = NULL;     // depan antrian
-Node* belakang = NULL;  // belakang antrian
-Node* top = NULL;       // puncak stack riwayat
+Node* depan = NULL;   
+Node* belakang = NULL;  
+Node* top = NULL;      
 
-// ===== DAFTAR PROTOTYPE: nama, parameter, dan tipe fungsi TIDAK BOLEH diubah =====
 string input(const string& label);
 string inputWajib(const string& label);
 string besar(string s);
