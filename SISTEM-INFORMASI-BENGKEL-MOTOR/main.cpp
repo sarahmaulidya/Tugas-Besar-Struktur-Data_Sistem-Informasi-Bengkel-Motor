@@ -1,7 +1,3 @@
-// ==========================================================
-// MAIN.CPP - Menu utama (Anggota 3)
-// Compile hanya file ini: g++ -std=c++11 main.cpp -o bengkel
-// ==========================================================
 #include "model.h"
 #include "data_servis.h"
 #include "antrian_riwayat.h"
@@ -28,5 +24,5 @@ int main() {
             case 10: statistik(); break;
         }
     } while (pilih != 0);
-    return 0;  // memori dibebaskan sistem operasi saat program berakhir
+    return 0; 
 }
