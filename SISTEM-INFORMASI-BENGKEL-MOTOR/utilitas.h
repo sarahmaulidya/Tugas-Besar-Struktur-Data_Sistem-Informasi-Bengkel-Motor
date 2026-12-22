@@ -8,6 +8,7 @@ string input(const string& label) {
     return s;
 }
 
+
 string inputWajib(const string& label) {
     string s = input(label);
     while (s.empty()) s = input("Tidak boleh kosong. " + label);
@@ -42,7 +43,7 @@ void statistik() {
     for (Servis* p = head; p != NULL; p = p->next) {
         total++;
         perJenis[p->jenis]++;
-        if (p->status == "Selesai") {
+        if (p->status == "Selesai") { 
             int h = HARGA[p->jenis];
             if (selesai == 0 || h < min) min = h;
             if (selesai == 0 || h > max) max = h;
@@ -54,7 +55,11 @@ void statistik() {
     cout << "Servis selesai    : " << selesai << endl;
     for (int i = 0; i < JML; i++)
         cout << "  " << NAMA_SERVIS[i] << ": " << perJenis[i] << endl;
-    if (selesai == 0) { cout << "Belum ada servis selesai.\n"; return; }
+    if (selesai == 0) { 
+        cout << "Belum ada servis selesai.\n"; 
+        return;
+    }
+        
     cout << "Total pendapatan  : Rp" << pendapatan << endl;
     cout << "Rata-rata biaya   : Rp" << pendapatan / selesai << endl;
     cout << "Biaya termurah    : Rp" << min << endl;

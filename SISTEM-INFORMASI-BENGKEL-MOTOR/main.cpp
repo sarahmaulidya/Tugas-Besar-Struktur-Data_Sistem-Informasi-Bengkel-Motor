@@ -24,5 +24,9 @@ int main() {
             case 10: statistik(); break;
         }
     } while (pilih != 0);
+<<<<<<< HEAD
+    return 0;  
+=======
     return 0; 
+>>>>>>> f34f35a33963f1552d31f8631f9f17013fd2eace
 }

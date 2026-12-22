@@ -11,6 +11,8 @@ const int HARGA[JML] = {50000, 60000, 85000, 40000, 150000};
 
 struct Servis {
     string plat, nama, motor, keluhan, status;
+    int jenis;      
+    Servis* next;   
     int jenis;   
     Servis* next;  
 };
@@ -20,9 +22,12 @@ struct Node {
     Servis* data;
     Node* next;
 };
+Node* depan = NULL;    
+Node* belakang = NULL;  
+Node* top = NULL;    
 Node* depan = NULL;   
 Node* belakang = NULL;  
-Node* top = NULL;      
+Node* top = NULL;     
 
 string input(const string& label);
 string inputWajib(const string& label);
